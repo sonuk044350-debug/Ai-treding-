@@ -1,0 +1,6 @@
+{
+  "name": "TRADEX AI",
+  "description": "9-agent 3D cinematic AI trading command center with SMC/ICT analysis, live global markets, multilingual voice conference, and permanent agent memory.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
