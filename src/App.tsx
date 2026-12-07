@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
+  Download,
   Eye,
   FolderArchive,
   LayoutGrid,
   Radio,
+  Smartphone,
   Sparkles,
   Users,
 } from 'lucide-react';
@@ -27,6 +29,8 @@ import { ConferenceRoom3D } from './components/ConferenceRoom3D.tsx';
 import { MarketChart } from './components/MarketChart.tsx';
 import { AgentCommsPanel } from './components/AgentCommsPanel.tsx';
 import { VaultModal } from './components/VaultModal.tsx';
+import { AndroidApkGitModal } from './components/AndroidApkGitModal.tsx';
+import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall.ts';
 import {
   AuthorizedRecorder,
   VoiceController,
@@ -69,10 +73,14 @@ export default function App() {
 
   // Vault & Alerts
   const [vaultOpen, setVaultOpen] = useState(false);
+  const [apkModalOpen, setApkModalOpen] = useState(false);
   const [reports, setReports] = useState<SavedReport[]>([]);
   const [screenshots, setScreenshots] = useState<SavedScreenshot[]>([]);
   const [recordings, setRecordings] = useState<SavedRecording[]>([]);
   const [alerts, setAlerts] = useState<PriceAlert[]>([]);
+
+  const { isInstallable, isInstalled, install } = usePWAInstall();
+  const isOnline = useOnlineStatus();
 
   // Mobile responsive view switcher (desktop renders full workspace; mobile switches smoothly)
   const [mobileTab, setMobileTab] = useState<'room' | 'chart' | 'comms'>('room');
@@ -632,8 +640,35 @@ export default function App() {
             <FolderArchive className="w-3.5 h-3.5" />
             <span>Vault</span>
           </button>
+          {isInstallable && !isInstalled && (
+            <button
+              type="button"
+              onClick={() => void install()}
+              className="px-2.5 py-1.5 text-xs rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/30 whitespace-nowrap min-h-[34px] flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Install App</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setApkModalOpen(true)}
+            className="px-2.5 py-1.5 text-xs rounded-lg border border-white/10 text-slate-300 hover:text-amber-300 hover:border-amber-400/40 whitespace-nowrap min-h-[34px] flex items-center gap-1.5"
+          >
+            <Smartphone className="w-3.5 h-3.5" />
+            <span>APK / Git</span>
+          </button>
         </div>
       </div>
+
+      {/* Offline Status Banner */}
+      {!isOnline && (
+        <div className="px-4 lg:px-6 pt-2">
+          <div className="px-3.5 py-2 rounded-lg bg-amber-500/20 border border-amber-400/40 text-xs text-amber-200">
+            Offline Mode — Cached interface active. Live markets and AI agents require network connectivity.
+          </div>
+        </div>
+      )}
 
       {/* Inline Error / Toast Banners */}
       {(bannerError || toastMsg) && (
@@ -826,6 +861,11 @@ export default function App() {
             .then((r) => r.json())
             .then((d) => d.recordings && setRecordings(d.recordings));
         }}
+      />
+
+      <AndroidApkGitModal
+        open={apkModalOpen}
+        onClose={() => setApkModalOpen(false)}
       />
     </div>
   );
