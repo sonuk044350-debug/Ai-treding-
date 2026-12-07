@@ -130,12 +130,10 @@ export const AndroidApkGitModal: React.FC<AndroidApkGitModalProps> = ({ open, on
 
             <ol start={2} className="text-xs text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">
               <li>
-                GitHub Actions automatically runs <code className="font-mono text-sky-300">.github/workflows/build-android-apk.yml</code> (Node 22 + Java 21 + Capacitor + Gradle).
+                GitHub Actions automatically runs <code className="font-mono text-sky-300">.github/workflows/build-android-apk.yml</code> (Node 22 + Java 17 + Capacitor 6 + Gradle) with zero manual Android Studio setup.
               </li>
               <li>
-                Open your repo&apos;s <strong>Actions → Build TRADEX AI Android APK</strong> run and download the{' '}
-                <code className="font-mono text-emerald-300">TRADEX-AI-Android-APK</code> artifact containing{' '}
-                <code className="font-mono text-slate-100">app-debug.apk</code>.
+                Once complete, download <code className="font-mono text-emerald-300">TRADEX-AI.apk</code> directly from your repo&apos;s public <strong>Releases → Latest</strong> page (or share <code className="font-mono text-slate-100">https://github.com/&lt;USER&gt;/tradex-ai/releases/latest/download/TRADEX-AI.apk</code>).
               </li>
             </ol>
           </div>
